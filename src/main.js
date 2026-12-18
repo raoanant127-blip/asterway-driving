@@ -122,7 +122,7 @@ for(let i=0;i<110;i++){
   const t=((i*47)%991)/991,{p,side}=frameAt(t),sign=i%2?1:-1;
   const size=0.55+(i%7)*0.16;
   const b=new THREE.Mesh(new THREE.DodecahedronGeometry(size,0),rockMat);
-  b.position.set(p.x+side.x*sign*(9+size),size*.45,p.z+side.z*sign*(9+size));
+  b.position.set(p.x+side.x*sign*(15+size),size*.45,p.z+side.z*sign*(9+size));
   b.rotation.set(i*.7,i*.4,i*.2);b.castShadow=true;scene.add(b);
 }
 // Timber guard rails, posts, and reflectors on exposed bends.

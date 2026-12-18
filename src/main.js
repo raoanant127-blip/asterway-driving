@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import './style.css';
+import { createDrivingAudio } from './audio/engineAudio.js';
+import { createRoadSafety } from './vehicle/roadSafety.js';
 
 // ASTERWAY — Passo Sera scenic-route prototype
 const canvas = document.querySelector('#game');
@@ -179,8 +181,12 @@ const start=frameAt(.025);car.position.set(start.p.x,.03,start.p.z);let heading=
 
 // Driving, camera and settings.
 const keys=new Set();let speed=0,cameraMode='chase',fpsLimit=60,lastFrame=0,frameInterval=1000/60;
+const roadSafety=createRoadSafety(route,ROAD_WIDTH);
+const drivingAudio=createDrivingAudio();
+let lastBoundaryHit=0;
+function resetCar(){const f=frameAt(.025);car.position.set(f.p.x,.03,f.p.z);heading=Math.atan2(f.tangent.x,f.tangent.z);car.rotation.y=heading;speed=0;}
 const speedReadout=document.querySelector('#speed');
-window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys.add(k);if(k==='escape')toggleSettings();if(k==='c')setCamera(cameraMode==='chase'?'hood':'chase');});
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys.add(k);drivingAudio.unlock();if(k==='r')resetCar();if(k==='escape')toggleSettings();if(k==='c')setCamera(cameraMode==='chase'?'hood':'chase');});
 window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
 document.querySelectorAll('[data-key]').forEach(button=>{const k=button.dataset.key;const down=e=>{e.preventDefault();keys.add(k);};const up=e=>{e.preventDefault();keys.delete(k);};button.addEventListener('pointerdown',down);button.addEventListener('pointerup',up);button.addEventListener('pointerleave',up);button.addEventListener('pointercancel',up);});
 function toggleSettings(force){document.querySelector('#settings').classList.toggle('open',force??!document.querySelector('#settings').classList.contains('open'));}
@@ -229,6 +235,9 @@ function animate(now){
   const steer=THREE.MathUtils.clamp(Math.abs(speed)/15,.12,1);
   if(left)heading+=1.35*steer*dt*Math.sign(speed||1);if(right)heading-=1.35*steer*dt*Math.sign(speed||1);
   car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z+=Math.cos(heading)*speed*dt;
+  const boundary=roadSafety(car.position,heading,speed);speed=boundary.speed;
+  if(boundary.hit && performance.now()-lastBoundaryHit>900){lastBoundaryHit=performance.now();document.querySelector('#toast').textContent='ROAD EDGE — steer back onto the asphalt';}
+  drivingAudio.update(Math.abs(speed)*3.6,throttle?1:0,Math.abs((left?1:0)-(right?1:0))*Math.min(1,Math.abs(speed)/28)*0.35);
   wheels.forEach(w=>{w.children[0].rotation.x+=speed*dt/.42;w.children[1].rotation.x+=speed*dt/.42;});
   const forward=new THREE.Vector3(Math.sin(heading),0,Math.cos(heading));
   if(cameraMode==='chase'){

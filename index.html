@@ -9,6 +9,49 @@
   <body>
     <div id="app">
       <canvas id="game"></canvas>
+      <section id="dashboard" class="dashboard">
+        <div class="dash-backdrop"></div>
+        <header class="dash-top">
+          <a class="wordmark" href="#" aria-label="Asterway home"><span class="mountain-mark">△</span> ASTERWAY <small>DRIVE · EXPLORE · CHALLENGE</small></a>
+          <nav class="dash-nav" aria-label="Main navigation">
+            <button class="nav-active" data-scroll="home">⌂ <span>HOME</span></button>
+            <button data-scroll="maps">⌖ <span>MAPS</span></button>
+            <button data-scroll="garage">▰ <span>GARAGE</span></button>
+            <button data-scroll="career">✧ <span>CAREER</span></button>
+          </nav>
+          <button class="dash-settings" id="dashboardSettings">⚙ <span>SETTINGS</span></button>
+        </header>
+        <main class="dash-content" id="home">
+          <div class="hero-copy">
+            <p class="kicker"><span></span> YOUR NEXT ROAD STARTS HERE</p>
+            <h1>FIND YOUR<br/><em>OWN LINE.</em></h1>
+            <p class="hero-description">Quiet roads. Big mountains. One perfect drive.<br/>Take the long way through the world's most beautiful passes.</p>
+            <div class="hero-actions">
+              <button class="primary-cta" id="startDrive"><span>▶</span> START DRIVING</button>
+              <div class="hero-caption">FEATURED STAGE <strong>01 / PASSO SERA</strong></div>
+            </div>
+          </div>
+          <aside class="dash-side-note"><span class="vertical-line"></span><span>ALPINE ROUTE<br/>46° 32' N · 11° 41' E<br/>GOLDEN HOUR</span></aside>
+        </main>
+        <section class="map-dock" id="maps">
+          <div class="dock-heading"><div><span class="kicker">CHOOSE YOUR HORIZON</span><h2>THE MAP COLLECTION</h2></div><span class="map-count">01 AVAILABLE <i>·</i> 04 IN DEVELOPMENT</span></div>
+          <div class="map-cards">
+            <button class="map-card selected" data-map="Passo Sera" style="--map-a:#c58d61;--map-b:#354f4b">
+              <span class="map-art art-alpine"></span><span class="map-card-copy"><b>PASSO SERA</b><small>ALPINE MOUNTAIN PASS</small><i>AVAILABLE NOW</i></span><span class="map-index">01</span>
+            </button>
+            <button class="map-card upcoming" data-map="Costa Azzurra" aria-label="Costa Azzurra, coming soon">
+              <span class="map-art art-coast"></span><span class="map-card-copy"><b>COSTA AZZURRA</b><small>THE COASTAL RUN</small><i>IN DEVELOPMENT</i></span><span class="map-index">02</span>
+            </button>
+            <button class="map-card upcoming" data-map="Valverde" aria-label="Valverde, coming soon">
+              <span class="map-art art-forest"></span><span class="map-card-copy"><b>VALVERDE</b><small>THE FOREST ROAD</small><i>IN DEVELOPMENT</i></span><span class="map-index">03</span>
+            </button>
+            <button class="map-card upcoming" data-map="Redstone Canyon" aria-label="Redstone Canyon, coming soon">
+              <span class="map-art art-canyon"></span><span class="map-card-copy"><b>REDSTONE CANYON</b><small>THE DESERT PASS</small><i>IN DEVELOPMENT</i></span><span class="map-index">04</span>
+            </button>
+          </div>
+        </section>
+        <footer class="dash-footer"><span>ASTERWAY MOTORING CLUB</span><span>NO DESTINATION. JUST THE DRIVE.</span><span>PROTOTYPE 0.2</span></footer>
+      </section>
       <div id="hud">
         <div class="brand">ASTERWAY <span>PASSO SERA · ALPINE ROUTE</span></div>
         <div class="route-tag"><span>SCENIC DRIVE</span><strong>PASSO SERA</strong><small>THE HIGH ROAD · FREE ROAM</small></div><div class="speed"><strong id="speed">000</strong><small>KM/H</small></div>

@@ -190,6 +190,34 @@ document.querySelector('#fps').addEventListener('change',e=>{fpsLimit=Number(e.t
 document.querySelector('#quality').addEventListener('change',e=>{const q=e.target.value;renderer.setPixelRatio(q==='low'?1:q==='medium'?1.4:Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=q!=='low';sun.shadow.mapSize.setScalar(q==='high'?2048:1024);renderer.setSize(innerWidth,innerHeight);});
 document.querySelector('#camera').addEventListener('change',e=>setCamera(e.target.value));
 function setCamera(mode){cameraMode=mode;document.querySelector('#camera').value=mode;}
+// Dashboard navigation: driving starts only when the player chooses it.
+const dashboard=document.querySelector('#dashboard');
+document.querySelector('#startDrive').addEventListener('click',()=>{
+  dashboard.classList.add('dashboard-hidden');
+  document.querySelector('#hud').style.display='block';
+  document.querySelector('#toast').textContent='PASSO SERA — stage preview';
+});
+document.querySelector('#dashboardSettings').addEventListener('click',()=>toggleSettings(true));
+document.querySelectorAll('[data-scroll]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('[data-scroll]').forEach(item=>item.classList.remove('nav-active'));
+    button.classList.add('nav-active');
+    const target=button.dataset.scroll;
+    if(target==='maps')document.querySelector('#maps').scrollIntoView({behavior:'smooth',block:'center'});
+    else if(target!=='home')document.querySelector('#toast').textContent=target.toUpperCase()+' — planned for a future update';
+  });
+});
+document.querySelectorAll('.map-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    if(card.classList.contains('upcoming'))return;
+    document.querySelectorAll('.map-card').forEach(item=>item.classList.remove('selected'));
+    card.classList.add('selected');
+    document.querySelector('.hero-caption strong').textContent='01 / '+card.dataset.map.toUpperCase();
+  });
+});
+document.querySelector('#closeSettings').addEventListener('click',()=>{
+  if(!dashboard.classList.contains('dashboard-hidden'))toggleSettings(false);
+});
 const clock=new THREE.Clock();
 function animate(now){
   requestAnimationFrame(animate);if(frameInterval&&now-lastFrame<frameInterval)return;lastFrame=now;

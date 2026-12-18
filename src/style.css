@@ -20,3 +20,7 @@
 .touch-cluster{display:flex;gap:8px;pointer-events:auto}.touch button{width:56px;height:56px;border-radius:50%;border:1px solid #ffffff55;background:#10232caa;color:white;font-size:20px;touch-action:none}
 @media(pointer:coarse){.touch{display:flex}.help{bottom:18px;font-size:8px}.settings-button{bottom:150px}}
 @media(max-width:600px){#hud{padding:16px}.brand{font-size:22px}.speed{right:16px;top:54px}.speed strong{font-size:42px}.panel{top:14px;right:14px}}
+
+.route-tag{position:absolute;left:27px;top:76px;display:flex;flex-direction:column;gap:3px;padding:11px 14px;border-left:2px solid #e8d1a2;background:linear-gradient(90deg,#101b2488,transparent);text-shadow:0 2px 10px #0008}
+.route-tag span{font-size:9px;letter-spacing:2.5px;color:#e4d0a7}.route-tag strong{font:700 24px 'Barlow Condensed',sans-serif;letter-spacing:1.8px}.route-tag small{font-size:8px;letter-spacing:1.5px;color:#d2dfdc}
+@media(max-width:600px){.route-tag{left:16px;top:67px}.route-tag strong{font-size:20px}.route-tag small{font-size:7px}.speed{top:50px}}

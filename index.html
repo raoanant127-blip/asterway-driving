@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#101b24" />
+    <title>ASTERWAY — Open-world driving</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+      <div id="hud">
+        <div class="brand">ASTERWAY <span>ALPHA 0.1</span></div>
+        <div class="speed"><strong id="speed">000</strong><small>KM/H</small></div>
+        <div class="help" id="help">WASD / ARROWS · SPACE BRAKE · C CAMERA · ESC SETTINGS</div>
+      </div>
+      <section class="panel" id="settings">
+        <div class="panel-head">
+          <div><div class="eyebrow">DRIVER OPTIONS</div><h1>Settings</h1></div>
+          <button id="closeSettings" aria-label="Close settings">×</button>
+        </div>
+        <label>Frame-rate limit
+          <select id="fps">
+            <option value="30">30 FPS</option><option value="45">45 FPS</option>
+            <option value="60" selected>60 FPS</option><option value="90">90 FPS</option>
+            <option value="120">120 FPS</option><option value="0">Unlimited</option>
+          </select>
+        </label>
+        <label>Graphics quality
+          <select id="quality">
+            <option value="low">Low</option><option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label>Camera
+          <select id="camera">
+            <option value="chase" selected>Chase camera</option><option value="hood">Hood camera</option>
+          </select>
+        </label>
+        <p class="note">Settings are adjustable. Actual FPS depends on your device, browser and power mode.</p>
+      </section>
+      <button class="settings-button" id="openSettings">⚙</button>
+      <div class="touch" id="touch">
+        <div class="touch-cluster left"><button data-key="a">◀</button><button data-key="d">▶</button></div>
+        <div class="touch-cluster right"><button data-key="w">▲</button><button data-key="s">▼</button></div>
+      </div>
+      <div class="toast" id="toast">ASTERWAY — free drive prototype</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

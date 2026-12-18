@@ -76,3 +76,5 @@
 #hud{display:none}
 @media(max-width:760px){.dash-top{height:auto;min-height:78px;flex-wrap:wrap;gap:12px;padding:14px 18px}.wordmark{font-size:23px}.dash-nav{order:3;width:100%;justify-content:space-around}.dash-nav button{padding:9px 10px}.dash-settings{margin-left:auto}.dash-content{height:auto;min-height:390px;padding:50px 24px 38px}.hero-copy h1{font-size:68px}.dash-side-note{display:none}.hero-actions{align-items:flex-start;flex-direction:column;gap:14px}.map-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.map-card{height:100px}.map-count{display:none}.map-dock{padding:18px}.dash-footer span:nth-child(2){display:none}}
 @media(max-height:700px) and (min-width:761px){.dash-content{height:calc(100vh - 290px);min-height:310px}.hero-copy h1{font-size:76px}.map-card{height:92px}.map-dock{padding-top:12px;padding-bottom:14px}}
+
+.dashboard-hidden{display:none!important}

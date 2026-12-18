@@ -24,7 +24,7 @@ export function createRoadSafety(route, roadWidth, samples = 520) {
     const side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize();
     const dx=position.x-center.x, dz=position.z-center.z;
     const lateral=dx*side.x+dz*side.z;
-    const limit=roadWidth/2-1.15;
+    const limit=roadWidth/2+0.5; // bumper reaches the guardrail before the car is stopped
     let nextSpeed=speed, hit=false;
     if(Math.abs(lateral)>limit){
       const clamped=THREE.MathUtils.clamp(lateral,-limit,limit);
